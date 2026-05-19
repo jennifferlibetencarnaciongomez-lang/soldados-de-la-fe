@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Soldados de la Fe</title>
+
+    <link rel="icon" type="image/png" href="./soldados.png" />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        font-family: "Oswald", sans-serif;
+        background: #020817;
+        color: white;
+        overflow-x: hidden;
+      }
+
+      /* ========================= PORTADA ========================= */
+
+      header {
+        position: relative;
+        min-height: 100vh;
+        background-image: linear-gradient(
+            rgba(0, 0, 0, 0.55),
+            rgba(0, 0, 0, 0.82)
+          ),
+          url("./300.jpeg");
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+        background-attachment: fixed;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        padding: 20px;
+      }
+
+      .club-logo {
+        position: absolute;
+        top: 25px;
+        right: 25px;
+        width: 90px;
+        animation: flotar 3s ease-in-out infinite;
+        filter: drop-shadow(0 0 15px rgba(225, 29, 46, 0.8));
+        cursor: pointer;
+      }
+
+      .conqui-logo {
+        position: absolute;
+        top: 25px;
+        left: 25px;
+        width: 90px;
+        animation: flotar 3s ease-in-out infinite;
+        filter: drop-shadow(0 0 15px rgba(225, 29, 46, 0.8));
+        cursor: pointer;
+      }
+
+      .hero {
+        max-width: 900px;
+      }
+
+      .logo {
+        width: 280px;
+        margin-bottom: 25px;
+        animation: flotar 3s ease-in-out infinite;
+        filter: drop-shadow(0 0 25px rgba(225, 29, 46, 0.7));
+        cursor: pointer;
+      }
+
+      @keyframes flotar {
+        0% {
+          transform: translateY(0px);
+        }
+        50% {
+          transform: translateY(-10px);
+        }
+        100% {
+          transform: translateY(0px);
+        }
+      }
+
+      h1 {
+        font-size: 5rem;
+        color: #e11d2e;
+        text-transform: uppercase;
+        letter-spacing: 4px;
+        text-shadow: 0 0 20px rgba(225, 29, 46, 0.8);
+      }
+
+      .hero p {
+        margin-top: 20px;
+        font-size: 1.3rem;
+        line-height: 1.8;
+        color: #dbeafe;
+      }
+
+      .btn {
+        display: inline-block;
+        margin-top: 35px;
+        padding: 15px 45px;
+        background: #e11d2e;
+        color: white;
+        text-decoration: none;
+        border-radius: 10px;
+        transition: 0.3s;
+      }
+
+      .btn:hover {
+        background: white;
+        color: #e11d2e;
+        transform: scale(1.05);
+      }
+
+      /* ========================= EMBLEMAS ========================= */
+
+      .emblemas {
+        position: relative;
+        padding: 120px 8%;
+        overflow: hidden;
+        background: linear-gradient(-45deg, #07111f, #0f172a, #111827, #07111f);
+        background-size: 400% 400%;
+        animation: fondoAnimado 12s ease infinite;
+      }
+
+      @keyframes fondoAnimado {
+        0% {
+          background-position: 0% 50%;
+        }
+        50% {
+          background-position: 100% 50%;
+        }
+        100% {
+          background-position: 0% 50%;
+        }
+      }
+
+      .title {
+        text-align: center;
+        font-size: 3rem;
+        color: #e11d2e;
+        margin-bottom: 70px;
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+        gap: 35px;
+      }
+
+      .card {
+        background: rgba(15, 23, 42, 0.85);
+        backdrop-filter: blur(5px);
+        padding: 40px 35px;
+        border-radius: 20px;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        transition: 0.4s;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 5px;
+        background: #e11d2e;
+      }
+
+      .card:hover {
+        transform: translateY(-10px);
+        border-color: #e11d2e;
+        box-shadow: 0 0 25px rgba(225, 29, 46, 0.4);
+      }
+
+      .card h3 {
+        color: #e11d2e;
+        margin-bottom: 20px;
+        font-size: 1.8rem;
+      }
+
+      .card p {
+        color: #dbeafe;
+        line-height: 1.9;
+        font-size: 1.05rem;
+      }
+
+      /* ========================= DIRIGENTES ========================= */
+
+      .dirigentes {
+        padding: 120px 8%;
+        background: linear-gradient(180deg, #020817, #07111f);
+      }
+
+      .arcade-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 35px;
+      }
+
+      .arcade-card {
+        position: relative;
+        background: #0f172a;
+        border: 3px solid #e11d2e;
+        border-radius: 20px;
+        padding: 40px 30px;
+        text-align: center;
+        overflow: hidden;
+        transition: 0.4s;
+        box-shadow: 0 0 20px rgba(225, 29, 46, 0.2);
+      }
+
+      .arcade-card:hover {
+        transform: translateY(-12px) scale(1.03);
+        box-shadow: 0 0 35px rgba(225, 29, 46, 0.5);
+      }
+
+      .pixel-top {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 8px;
+        background: repeating-linear-gradient(
+          90deg,
+          #e11d2e 0px,
+          #e11d2e 20px,
+          #ffffff 20px,
+          #ffffff 40px
+        );
+      }
+
+      .arcade-card h3 {
+        margin-top: 15px;
+        color: #e11d2e;
+        font-size: 1.8rem;
+        text-transform: uppercase;
+      }
+
+      .arcade-card h4 {
+        margin-top: 20px;
+        font-size: 2rem;
+        color: white;
+        text-shadow: 0 0 10px rgba(225, 29, 46, 0.7);
+      }
+
+      .arcade-card p {
+        margin-top: 20px;
+        color: #dbeafe;
+        line-height: 1.8;
+        font-size: 1rem;
+      }
+
+      /* ========================= FRASE FINAL ========================= */
+
+      .verse {
+        padding: 100px 20px;
+        text-align: center;
+        background: linear-gradient(135deg, #e11d2e, #7f1d1d);
+      }
+
+      .verse h2 {
+        font-size: 2.8rem;
+        margin-bottom: 20px;
+      }
+
+      .verse p {
+        font-size: 1.3rem;
+      }
+
+      /* ========================= RETRO VIDEO ========================= */
+
+      .retro-question {
+        padding: 120px 20px;
+        background: #000;
+        text-align: center;
+      }
+
+      .retro-box {
+        border: 4px solid #e11d2e;
+        padding: 50px 30px;
+        max-width: 1700px;
+        margin: auto;
+        background: #0f172a;
+        box-shadow: 0 0 25px rgba(225, 29, 46, 0.7);
+      }
+
+      .retro-box h2 {
+        font-size: 3rem;
+        color: #fff;
+        margin-bottom: 25px;
+        text-shadow: 0 0 10px #e11d2e;
+      }
+
+      .retro-text {
+        font-size: 2rem;
+        color: #e11d2e;
+        margin-bottom: 35px;
+        animation: blink 1s infinite;
+      }
+
+      .retro-btn {
+        background: #e11d2e;
+        color: white;
+        border: none;
+        padding: 18px 50px;
+        font-size: 1.4rem;
+        border-radius: 12px;
+        cursor: pointer;
+        font-family: "Oswald", sans-serif;
+        transition: 0.3s;
+      }
+
+      .retro-btn:hover {
+        transform: scale(1.08);
+        background: white;
+        color: #e11d2e;
+      }
+
+      .video-container {
+        display: none;
+        margin-top: 50px;
+        justify-content: center;
+        animation: aparecer 0.5s ease;
+      }
+
+      /* ========================= MARCO ARCADE ========================= */
+
+      .arcade-frame {
+        width: 100%;
+        max-width: 1800px;
+        position: relative;
+        background: radial-gradient(
+            circle at top left,
+            rgba(225, 29, 46, 0.25),
+            transparent 30%
+          ),
+          radial-gradient(
+            circle at top right,
+            rgba(225, 29, 46, 0.25),
+            transparent 30%
+          ),
+          radial-gradient(
+            circle at bottom left,
+            rgba(225, 29, 46, 0.25),
+            transparent 30%
+          ),
+          radial-gradient(
+            circle at bottom right,
+            rgba(225, 29, 46, 0.25),
+            transparent 30%
+          ),
+          #000;
+
+        border: 6px solid #e11d2e;
+        border-radius: 30px;
+        padding: 25px;
+
+        box-shadow: 0 0 30px rgba(225, 29, 46, 0.8),
+          0 0 80px rgba(225, 29, 46, 0.4),
+          inset 0 0 40px rgba(225, 29, 46, 0.15);
+
+        overflow: hidden;
+      }
+
+      /* TEXTO 2024 */
+
+      .texto-borde {
+        position: absolute;
+        color: rgba(255, 255, 255, 0.08);
+        font-size: 3rem;
+        font-weight: bold;
+        letter-spacing: 8px;
+        text-shadow: 0 0 10px rgba(225, 29, 46, 0.4);
+        pointer-events: none;
+        z-index: 2;
+      }
+
+      .texto-top {
+        top: 10px;
+        left: 50%;
+        transform: translateX(-50%);
+      }
+
+      .texto-bottom {
+        bottom: 10px;
+        left: 50%;
+        transform: translateX(-50%);
+      }
+
+      .texto-left {
+        left: -20px;
+        top: 50%;
+        transform: translateY(-50%) rotate(-90deg);
+      }
+
+      .texto-right {
+        right: -20px;
+        top: 50%;
+        transform: translateY(-50%) rotate(90deg);
+      }
+
+      /* EFECTO RETRO */
+
+      .arcade-frame::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+
+        background: repeating-linear-gradient(
+          to bottom,
+          rgba(255, 255, 255, 0.04),
+          rgba(255, 255, 255, 0.04) 2px,
+          transparent 2px,
+          transparent 4px
+        );
+
+        pointer-events: none;
+        z-index: 3;
+      }
+
+      /* BRILLO */
+
+      .arcade-frame::after {
+        content: "";
+        position: absolute;
+        top: -100%;
+        left: -40%;
+        width: 60%;
+        height: 300%;
+
+        background: linear-gradient(
+          120deg,
+          transparent,
+          rgba(255, 255, 255, 0.08),
+          transparent
+        );
+
+        transform: rotate(25deg);
+        animation: brilloArcade 5s linear infinite;
+
+        pointer-events: none;
+      }
+
+      #retroVideo {
+        width: 100%;
+        height: 88vh;
+        object-fit: contain;
+        background: black;
+        border-radius: 20px;
+        display: block;
+        position: relative;
+        z-index: 1;
+      }
+
+      @keyframes brilloArcade {
+        0% {
+          transform: translateX(-200%) rotate(25deg);
+        }
+
+        100% {
+          transform: translateX(400%) rotate(25deg);
+        }
+      }
+
+      @keyframes blink {
+        50% {
+          opacity: 0.4;
+        }
+      }
+
+      @keyframes aparecer {
+        from {
+          opacity: 0;
+          transform: scale(0.9);
+        }
+
+        to {
+          opacity: 1;
+          transform: scale(1);
+        }
+      }
+
+      .copy {
+        background: #00030a;
+        text-align: center;
+        padding: 25px;
+        color: #94a3b8;
+      }
+
+      @media (max-width: 768px) {
+        h1 {
+          font-size: 3rem;
+        }
+
+        .logo {
+          width: 200px;
+        }
+
+        .club-logo,
+        .conqui-logo {
+          width: 70px;
+        }
+
+        .hero p {
+          font-size: 1rem;
+        }
+
+        .title {
+          font-size: 2.2rem;
+        }
+
+        .retro-box h2 {
+          font-size: 2rem;
+        }
+
+        .retro-text {
+          font-size: 1.4rem;
+        }
+
+        #retroVideo {
+          height: 50vh;
+        }
+
+        .texto-borde {
+          font-size: 1.5rem;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- AUDIOS -->
+
+    <audio id="musicaBatalla" preload="auto">
+      <source src="batalla.mp3" type="audio/mpeg" />
+    </audio>
+
+    <audio id="musicaHimno" preload="auto">
+      <source src="himno.mp3" type="audio/mpeg" />
+    </audio>
+
+    <!-- PORTADA -->
+
+    <header>
+      <img
+        src="conqui.png"
+        class="conqui-logo"
+        alt="Conquistadores"
+        onclick="toggleHimno()"
+      />
+
+      <a
+        href="https://www.instagram.com/clubescorderodejehova/"
+        target="_blank"
+      >
+        <img src="Club.png" class="club-logo" alt="Club" />
+      </a>
+
+      <div class="hero">
+        <img
+          src="./soldados.png"
+          class="logo"
+          alt="Soldados de la Fe"
+          onclick="toggleBatalla()"
+        />
+
+        <h1>Soldados de la Fe</h1>
+
+        <p>
+          Unidad de Conquistadores comprometida con la fe, la disciplina, el
+          liderazgo y el servicio cristiano.
+        </p>
+
+        <a href="#emblemas" class="btn">Ver Emblemas</a>
+      </div>
+    </header>
+
+    <!-- EMBLEMAS -->
+
+    <section id="emblemas" class="emblemas">
+      <h2 class="title">Emblemas de la Unidad</h2>
+
+      <div class="grid">
+        <div class="card">
+          <h3>📖 Versículo</h3>
+
+          <p>
+            “Si tenéis fe, tenéis esperanza en cosas que no se ven, y que son
+            verdaderas.”
+            <br /><br />
+            <b>Hebreos 11:1</b>
+          </p>
+        </div>
+
+        <div class="card">
+          <h3>🔥 Grito Oficial</h3>
+
+          <p>
+            “Soldados de la Fe,<br />
+            unidos por la creencia,<br />
+            ¡hacia la victoria<br />
+            con fuerza y excelencia!”
+          </p>
+        </div>
+
+        <div class="card">
+          <h3>🛡️ Lema</h3>
+
+          <p>Fe • Disciplina • Honor • Servicio</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- DIRIGENTES -->
+
+    <section class="dirigentes">
+      <h2 class="title">Dirigentes de la Unidad</h2>
+
+      <div class="arcade-grid">
+        <div class="arcade-card">
+          <div class="pixel-top"></div>
+
+          <h3>🛡️ Capitán</h3>
+
+          <h4>Dauri Nuñez E.</h4>
+
+          <p>Liderando con fe, disciplina y espíritu conquistador.</p>
+        </div>
+
+        <div class="arcade-card">
+          <div class="pixel-top"></div>
+
+          <h3>⚔️ Sub Capitán</h3>
+
+          <h4>Julian Gomez</h4>
+
+          <p>Apoyando la unidad con compromiso y excelencia.</p>
+        </div>
+
+        <div class="arcade-card">
+          <div class="pixel-top"></div>
+
+          <h3>📜 Secretario</h3>
+
+          <h4>Freiner Contreras</h4>
+
+          <p>Organización, servicio y responsabilidad cristiana.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FRASE -->
+
+    <section class="verse">
+      <h2>“Pelea la buena batalla de la fe”</h2>
+      <p>1 Timoteo 6:12</p>
+    </section>
+
+    <!-- VIDEO RETRO -->
+
+    <section class="retro-question">
+      <div class="retro-box">
+        <h2>¿DIGO UNA ÚLTIMA VEZ?</h2>
+
+        <p class="retro-text">⚡ SOLDADOS DE LA FE ⚡</p>
+
+        <button class="retro-btn" onclick="toggleVideo()">▶ VER</button>
+
+        <div id="videoContainer" class="video-container">
+          <div class="arcade-frame">
+            <div class="texto-borde texto-top">2024</div>
+            <div class="texto-borde texto-bottom">2024</div>
+            <div class="texto-borde texto-left">2024</div>
+            <div class="texto-borde texto-right">2024</div>
+
+            <video id="retroVideo" controls>
+              <source src="2024.mp4" type="video/mp4" />
+            </video>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- COPYRIGHT -->
+
+    <div class="copy">© 2026 Soldados de la Fe • © mataflaca for ever</div>
+
+    <!-- SCRIPT -->
+
+    <script>
+      const batalla = document.getElementById("musicaBatalla");
+      const himno = document.getElementById("musicaHimno");
+
+      function toggleBatalla() {
+        if (!batalla.paused) {
+          batalla.pause();
+          batalla.currentTime = 0;
+        } else {
+          himno.pause();
+          himno.currentTime = 0;
+          batalla.play();
+        }
+      }
+
+      function toggleHimno() {
+        if (!himno.paused) {
+          himno.pause();
+          himno.currentTime = 0;
+        } else {
+          batalla.pause();
+          batalla.currentTime = 0;
+          himno.play();
+        }
+      }
+
+      const video = document.getElementById("retroVideo");
+      const container = document.getElementById("videoContainer");
+
+      function toggleVideo() {
+        if (container.style.display === "flex") {
+          video.pause();
+          video.currentTime = 0;
+          container.style.display = "none";
+        } else {
+          container.style.display = "flex";
+          video.play();
+        }
+      }
+    </script>
+  </body>
+</html>
